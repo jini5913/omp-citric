@@ -1,16 +1,45 @@
 # Citric
 
-Two palettes. One perceptual lightness.
+![Citric — Lime and Lemon, two matched OKLCH palettes for Oh My Pi](assets/citric.png)
 
-Citric is a pair of dark themes for [Oh My Pi](https://github.com/can1357/oh-my-pi), designed around four OKLCH accent colors at L = 0.80, a neutral grayscale foundation, and shared semantic colors.
+A pair of dark themes for [Oh My Pi](https://github.com/can1357/oh-my-pi). Four matched accent colors, neutral grayscale, and consistent semantic colors across both variants.
 
-| Lime | Lemon |
-| --- | --- |
-| Lime · Green · Cyan · Blue | Yellow · Orange · Rose · Magenta |
-| `#B8CA38` · `#67D89F` · `#51D3DD` · `#82C5FD` | `#D6BF0B` · `#FDA762` · `#FE9FA6` · `#E6A5DC` |
-| [lime.json](lime.json) | [lemon.json](lemon.json) |
+**[Lime](lime.json) · [Lemon](lemon.json) · [Installation](#installation) · [License](LICENSE)**
 
-Matching accent positions use the same target OKLCH lightness and chroma. Hex values are rounded to 8-bit sRGB.
+## Preview
+
+![Side-by-side Lime and Lemon theme previews showing TypeScript syntax, tool output, diffs, thinking-level colors, editor borders, and status line](assets/preview.png)
+
+*Illustrative preview rendered from the theme JSON; not an OMP screenshot.*
+
+<details>
+<summary>Example TypeScript code</summary>
+
+```ts
+// A small typed greeting
+export function greet(name: string) {
+  const limit = 24;
+  if (name.length > limit) {
+    return "Hello, friend!";
+  }
+  return "Hello, " + name;
+}
+```
+
+</details>
+
+## Color palette
+
+Each pair uses a target OKLCH lightness of **0.80** and matching chroma. The values below are the 8-bit sRGB equivalents.
+
+| Accent | Lime | Lemon | Chroma | Primary roles |
+| --- | --- | --- | ---: | --- |
+| 1 | `#B8CA38` | `#D6BF0B` | 0.165 | Accent, headings, functions, low thinking |
+| 2 | `#67D89F` | `#FDA762` | 0.133 | Strings, inline code, medium thinking |
+| 3 | `#51D3DD` | `#FE9FA6` | 0.113 | Links, types, numbers, high thinking |
+| 4 | `#82C5FD` | `#E6A5DC` | 0.105 | Keywords, context, extra-high thinking |
+
+Both themes use a neutral `#0C0C0C` background, `#E8E8E8` foreground, and shared success (`#67D89F`), error (`#FE9FA6`), and warning (`#D6BF0B`) colors.
 
 ## Installation
 
@@ -43,10 +72,6 @@ On versions with colorful Markdown enabled, terminal ANSI colors may override so
 ```sh
 omp config set tui.colorfulMarkdown false
 ```
-
-## Design
-
-The two themes share the same semantic color assignments for success, warnings and errors. The four main accents drive the interface, syntax highlighting and thinking-level borders. The palette was designed in OKLCH before conversion to HEX to maintain comparable perceived brightness across the two variants.
 
 ## Compatibility
 
